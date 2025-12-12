@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gráfico - Combinación de Colores</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f2ff;
+      padding: 30px;
+    }
+
+    .card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px 28px 30px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+    }
+
+    h2 {
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 18px;
+    }
+
+    .legend {
+      margin-top: 18px;
+      font-size: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .legend-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>¿Cómo describiría la combinación de colores utilizada en la página web?</h2>
+    <p><strong>21 respuestas</strong></p>
+
+    <canvas id="graficoColores"></canvas>
+
+    <!-- Leyenda textual opcional para que se vea similar a Forms -->
+    <div class="legend">
+      <div class="legend-item">
+        <span class="legend-color" style="background:#3366ff;"></span>
+        Muy atractiva y armoniosa
+      </div>
+      <div class="legend-item">
+        <span class="legend-color" style="background:#e64a19;"></span>
+        Atractiva, pero podría mejorar
+      </div>
+      <div class="legend-item">
+        <span class="legend-color" style="background:#ff9800;"></span>
+        Neutral/Aceptable
+      </div>
+      <div class="legend-item">
+        <span class="legend-color" style="background:#4caf50;"></span>
+        Poco atractiva/Conflicto de colores
+      </div>
+      <div class="legend-item">
+        <span class="legend-color" style="background:#8e24aa;"></span>
+        Muy desagradable
+      </div>
+    </div>
+  </div>
+
+  <!-- CDN de Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    const ctx = document.getElementById('graficoColores').getContext('2d');
+
+    const labels = [
+      'Muy atractiva y armoniosa',
+      'Atractiva, pero podría mejorar',
+      'Neutral/Aceptable',
+      'Poco atractiva/Conflicto de colores',
+      'Muy desagradable'
+    ];
+
+    // Conteos calculados a partir de los porcentajes (21 respuestas)
+    const dataValues = [15, 3, 2, 0, 1];
+    const total = dataValues.reduce((a, b) => a + b, 0);
+
+    new Chart(ctx, {
+      type: 'pie',
+      data: {
+        labels: labels,
+        datasets: [{
+          data: dataValues,
+          backgroundColor: [
+            '#3366ff', // azul
+            '#e64a19', // naranja-rojo
+            '#ff9800', // naranja
+            '#4caf50', // verde
+            '#8e24aa'  // morado
+          ],
+          borderWidth: 1,
+          borderColor: '#ffffff'
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            display: false   // ocultamos la leyenda nativa para usar la textual
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                const label = context.label || '';
+                const value = context.parsed;
+                const porcentaje = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                return `${label}: ${value} respuestas (${porcentaje}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+<a href="MenuGraficas.html" style="
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    margin: 30px auto;
+    text-align: center;
+    background: #3b28e0;
+    color: white;
+    padding: 18px 0;
+    font-size: 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-family: 'Segoe UI', sans-serif;
+    border: 2px solid #2a1ab8;
+">
+    Regresar al Menú de Gráficas
+</a>
+
+</html>

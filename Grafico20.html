@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Comentarios o Sugerencias Adicionales</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f2ff;
+      padding: 30px;
+    }
+
+    .card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px 28px 30px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+
+    h2 {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 18px;
+    }
+
+    canvas {
+      max-width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>¿Hay algún comentario o sugerencia adicional que le gustaría compartir?</h2>
+    <p><strong>10 respuestas</strong></p>
+
+    <canvas id="comentariosAdicionales"></canvas>
+  </div>
+
+  <!-- Botón para regresar al menú de gráficas -->
+  <a href="MenuGraficas.html" style="
+      display: block;
+      width: 100%;
+      max-width: 900px;
+      margin: 30px auto;
+      text-align: center;
+      background: #3b28e0;
+      color: white;
+      padding: 18px 0;
+      font-size: 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      border: 2px solid #2a1ab8;
+  ">
+      Regresar al Menú de Gráficas
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    const ctx = document.getElementById('comentariosAdicionales').getContext('2d');
+
+    const labels = [
+      'Sin comentario / No realmente / Idk',
+      'Cambiar colores',
+      'Layout',
+      'Más presupuesto',
+      'Mejor compatibilidad',
+      'Otro comentario'
+    ];
+
+    const valores = [5, 1, 1, 1, 1, 1];
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Frecuencia de respuestas',
+          data: valores,
+          backgroundColor: '#5b2dde',
+          borderColor: '#3b1ab8',
+          borderWidth: 1,
+          borderRadius: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { stepSize: 1 },
+            title: {
+              display: true,
+              text: 'Número de respuestas'
+            }
+          },
+          x: {
+            ticks: {
+              autoSkip: false,
+              maxRotation: 40,
+              minRotation: 40
+            }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                const value = context.parsed.y;
+                const total = valores.reduce((a, b) => a + b, 0);
+                const porcentaje = ((value / total) * 100).toFixed(1);
+                return `${value} respuestas (${porcentaje}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gráfico - Elementos Más Útiles</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f2ff;
+      padding: 30px;
+    }
+
+    .card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px 28px 30px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+    }
+
+    h2 {
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>¿Qué elementos de la página le resultaron más útiles?</h2>
+    <p><strong>21 respuestas</strong></p>
+
+    <canvas id="graficoElementos"></canvas>
+  </div>
+
+  <!-- Botón para regresar -->
+  <a href="MenuGraficas.html" style="
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    margin: 30px auto;
+    text-align: center;
+    background: #3b28e0;
+    color: white;
+    padding: 18px 0;
+    font-size: 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-family: 'Segoe UI', sans-serif;
+    border: 2px solid #2a1ab8;
+  ">
+    Regresar al Menú de Gráficas
+  </a>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    const ctx = document.getElementById('graficoElementos').getContext('2d');
+
+    const labels = [
+      'Menú de Navegación principal',
+      'Función de Búsqueda',
+      'Imágenes/Gráficos',
+      'Videos/Multimedia',
+      'Formularios de Contacto/Interacción',
+      'Testimonios/Reseñas'
+    ];
+
+    const valores = [8, 4, 12, 9, 9, 4];
+    const total = 21;
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Cantidad de respuestas',
+          data: valores,
+          backgroundColor: '#7b2dfb'
+        }]
+      },
+      options: {
+        indexAxis: 'y', // barras horizontales
+        responsive: true,
+        scales: {
+          x: {
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: 'Número de respuestas'
+            }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                const value = context.parsed.x;
+                const porcentaje = ((value / total) * 100).toFixed(1);
+                return `${value} respuestas (${porcentaje}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

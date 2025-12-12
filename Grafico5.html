@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gráfico - Velocidad de Carga</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f2ff;
+      padding: 30px;
+    }
+
+    .card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px 28px 30px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+    }
+
+    h2 {
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 18px;
+    }
+
+    .rating-box {
+      background: #fafafa;
+      padding: 25px 10px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .rating-box h3 {
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      font-size: 32px;
+      margin-top: 10px;
+      color: gold;
+    }
+
+    .numbers {
+      display: flex;
+      justify-content: center;
+      gap: 70px;
+      font-size: 18px;
+      margin-bottom: 5px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>¿Cómo calificaría la velocidad de carga de la página?</h2>
+    <p><strong>21 respuestas</strong></p>
+
+    <!-- Caja de estrellas -->
+    <div class="rating-box">
+      <h3>Average rating (4.67)</h3>
+
+      <div class="numbers">
+        <span>1</span>
+        <span>2</span>
+        <span>3</span>
+        <span>4</span>
+        <span>5</span>
+      </div>
+
+      <div class="stars">
+        <span>⭐</span>
+        <span>⭐</span>
+        <span>⭐</span>
+        <span>⭐</span>
+        <span style="opacity:0.7;">⭐</span>
+      </div>
+    </div>
+
+    <!-- Gráfica -->
+    <canvas id="graficoVelocidad"></canvas>
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    const ctx = document.getElementById('graficoVelocidad').getContext('2d');
+
+    const labels = ['1', '2', '3', '4', '5'];
+    const valores = [0, 0, 1, 5, 15]; // Total 21
+    const total = valores.reduce((a, b) => a + b, 0);
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Respuestas',
+          data: valores,
+          backgroundColor: '#7b2dfb'
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: 'Número de respuestas'
+            },
+            ticks: { precision: 0 }
+          },
+          x: {
+            title: {
+              display: true,
+              text: 'Calificación'
+            }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                const value = context.parsed.y;
+                const porcentaje = ((value / total) * 100).toFixed(1);
+                return `${value} respuestas (${porcentaje}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+<a href="MenuGraficas.html" style="
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    margin: 30px auto;
+    text-align: center;
+    background: #3b28e0;
+    color: white;
+    padding: 18px 0;
+    font-size: 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-family: 'Segoe UI', sans-serif;
+    border: 2px solid #2a1ab8;
+">
+    Regresar al Menú de Gráficas
+</a>
+
+</html>

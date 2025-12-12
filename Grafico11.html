@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gráfico - Relevancia del Contenido</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f2ff;
+      padding: 30px;
+    }
+
+    .card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px 28px 30px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+    }
+
+    h2 {
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 18px;
+    }
+
+    .legend {
+      margin-top: 18px;
+      font-size: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .legend-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>¿El contenido es relevante para el propósito de la página?</h2>
+    <p><strong>20 respuestas</strong></p>
+
+    <canvas id="graficoRelevancia"></canvas>
+
+    <div class="legend">
+      <div class="legend-item">
+        <span class="legend-color" style="background:#3366ff;"></span>
+        Sí, muy relevante
+      </div>
+      <div class="legend-item">
+        <span class="legend-color" style="background:#e64a19;"></span>
+        Mayormente relevante
+      </div>
+      <div class="legend-item">
+        <span class="legend-color" style="background:#ffb300;"></span>
+        Poco relevante
+      </div>
+      <div class="legend-item">
+        <span class="legend-color" style="background:#4caf50;"></span>
+        No, no es relevante
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón para regresar -->
+  <a href="MenuGraficas.html" style="
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    margin: 30px auto;
+    text-align: center;
+    background: #3b28e0;
+    color: white;
+    padding: 18px 0;
+    font-size: 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-family: 'Segoe UI', sans-serif;
+    border: 2px solid #2a1ab8;
+  ">
+    Regresar al Menú de Gráficas
+  </a>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    const ctx = document.getElementById('graficoRelevancia').getContext('2d');
+
+    const labels = [
+      'Sí, muy relevante',
+      'Mayormente relevante',
+      'Poco relevante',
+      'No, no es relevante'
+    ];
+
+    const valores = [12, 4, 3, 1]; // total 20
+    const total = valores.reduce((a, b) => a + b, 0);
+
+    new Chart(ctx, {
+      type: 'pie',
+      data: {
+        labels: labels,
+        datasets: [{
+          data: valores,
+          backgroundColor: [
+            '#3366ff',
+            '#e64a19',
+            '#ffb300',
+            '#4caf50'
+          ],
+          borderColor: "#fff",
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                const value = context.parsed;
+                const porcentaje = ((value / total) * 100).toFixed(1);
+                return `${context.label}: ${value} respuestas (${porcentaje}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

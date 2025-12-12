@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gráfico - Evaluación de Aspectos (Malo a Excelente)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f2ff;
+      padding: 30px;
+    }
+
+    .card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px 28px 30px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+    }
+
+    h2 {
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Evalúe los siguientes aspectos de la página en una escala de "Malo" a "Excelente":</h2>
+    <p><strong>21 respuestas</strong></p>
+
+    <canvas id="graficoAspectos"></canvas>
+  </div>
+
+  <!-- Botón para regresar al menú de gráficas -->
+  <a href="MenuGraficas.html" style="
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    margin: 30px auto;
+    text-align: center;
+    background: #3b28e0;
+    color: white;
+    padding: 18px 0;
+    font-size: 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-family: 'Segoe UI', sans-serif;
+    border: 2px solid #2a1ab8;
+  ">
+    Regresar al Menú de Gráficas
+  </a>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    const ctx = document.getElementById('graficoAspectos').getContext('2d');
+
+    const labels = [
+      'Organización de la información',
+      'Calidad de las imágenes',
+      'Uso del espacio en blanco',
+      'Consistencia del diseño'
+    ];
+
+    // Datos por categoría
+    const malo      = [0, 0, 0, 0];
+    const regular   = [0, 2, 2, 8];
+    const bueno     = [6, 6, 4, 3];
+    const excelente = [15, 12, 15, 10];
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: 'Malo',
+            data: malo,
+            backgroundColor: '#3366ff'
+          },
+          {
+            label: 'Regular',
+            data: regular,
+            backgroundColor: '#e64a19'
+          },
+          {
+            label: 'Bueno',
+            data: bueno,
+            backgroundColor: '#ffb300'
+          },
+          {
+            label: 'Excelente',
+            data: excelente,
+            backgroundColor: '#4caf50'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: 'Número de respuestas'
+            },
+            ticks: { precision: 0 }
+          },
+          x: {
+            title: {
+              display: true,
+              text: 'Aspectos evaluados'
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'top'
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                const value = context.parsed.y;
+                return `${context.dataset.label}: ${value} respuestas`;
+              }
+            }
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
